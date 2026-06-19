@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>成都房地产引力场 · 数据需求表 + TOP4投资小区</title>
+  <meta name="description" content="四川房地产经济引力场可视化 · 29项宏观数据指标 · 成都TOP4最值得投资小区" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <!-- 数据更新时间: 2026/6/19 08:27:55 | 均价¥15422/㎡ | 挂牌229,383套 | 月成交10,230套 -->
+  </head>
+<body>
+  <!-- ========== 顶部控制栏 ========== -->
+  <header class="top-bar">
+    <div class="brand">
+      <div class="brand-logo">
+        <span class="orbit"></span>
+        <span class="planet"></span>
+      </div>
+      <div class="brand-text">
+        <h1>成都房地产引力场 + 武汉阳光100跟踪</h1>
+        <p>Real Estate Gravity Field · 指标表 + 小区成交监测</p>
+      </div>
+    </div>
+
+    <nav class="controls">
+      <div class="tab-bar" id="tabBar">
+        <button class="tab-btn active" data-tab="field">🌌 引力场</button>
+        <button class="tab-btn" data-tab="table">📋 数据需求表</button>
+        <button class="tab-btn" data-tab="communities">🏙 TOP4 小区</button>
+        <button class="tab-btn" data-tab="invest">💰 70万投资筛选</button>
+        <button class="tab-btn" data-tab="wuhan-ygs100">🏠 武汉·阳光100</button>
+      </div>
+
+      <div class="year-switch" id="yearSwitch">
+        <button class="year-btn" data-year="2021">2021</button>
+        <button class="year-btn" data-year="2022">2022</button>
+        <button class="year-btn" data-year="2023">2023</button>
+        <button class="year-btn" data-year="2024">2024</button>
+        <button class="year-btn active" data-year="2025">2025</button>
+      </div>
+
+      <label class="toggle-switch">
+        <input type="checkbox" id="predictToggle" />
+        <span class="toggle-slider"></span>
+        <span class="toggle-label">
+          <span class="on">预测 2026-2030 · ON</span>
+          <span class="off">预测模式 · OFF</span>
+        </span>
+      </label>
+
+      <div class="year-display" id="yearDisplay">
+        <span class="year-big">2025</span>
+        <span class="year-sub">当前年份</span>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ========== Tab 1: 引力场 ========== -->
+  <main class="main-area" id="tab-field">
+    <aside class="side-left">
+      <div class="legend-card">
+        <h3>引力场指南</h3>
+        <ul class="legend-list">
+          <li><span class="dot star"></span>中心恒星 = 房地产开发投资</li>
+          <li><span class="dot planet"></span>行星大小 = 指标体量</li>
+          <li><span class="dot orbit"></span>轨道距离 = 与房地产关联度</li>
+          <li><span class="color-box positive"></span>青蓝 = 正增长</li>
+          <li><span class="color-box negative"></span>橙红 = 负增长</li>
+          <li><span class="color-box core"></span>金色 = 核心指标</li>
+        </ul>
+      </div>
+
+      <div class="stats-card" id="summaryCard">
+        <h3>经济速览 · 2025</h3>
+        <div class="stats-grid" id="statsGrid"></div>
+      </div>
+    </aside>
+
+    <section class="field-wrap">
+      <canvas id="gravityField"></canvas>
+      <div class="canvas-overlay" id="canvasOverlay"></div>
+      <div class="insights-scroll" id="insightsScroll">
+        <div class="insights-track" id="insightsTrack"></div>
+      </div>
+    </section>
+
+    <aside class="side-right">
+      <div class="indicators-header">
+        <h3>指标场域</h3>
+        <p class="hint">共 <span id="indicatorCount">25</span> 颗行星 · 点击查看详情</p>
+      </div>
+      <div class="indicators-list" id="indicatorsList"></div>
+    </aside>
+  </main>
+
+  <!-- ========== Tab 2: 数据需求表 ========== -->
+  <main class="table-area" id="tab-table" style="display:none">
+    <div class="table-header">
+      <h2>📋 29项宏观数据需求表</h2>
+      <p>成都房地产市场全景数据 · 按分类排序 · 2025最新值 · 每日自动更新</p>
+    </div>
+
+    <div class="table-meta">
+      <div class="meta-item">
+        <span class="meta-label">总指标数</span>
+        <span class="meta-value">29 项</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">自动抓取</span>
+        <span class="meta-value">9 项（每日 08:00）</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">时间跨度</span>
+        <span class="meta-value">2021 - 2025</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">数据源</span>
+        <span class="meta-value">四川省统计局 · 安居客 · 房天下 · 58同城</span>
+      </div>
+    </div>
+
+    <div class="table-container" id="dataTableContainer">
+      <!-- 由 app.js 动态生成 -->
+    </div>
+  </main>
+
+  <!-- ========== Tab 3: TOP4 小区 ========== -->
+  <main class="communities-area" id="tab-communities" style="display:none">
+    <div class="table-header">
+      <h2>🏙 成都 TOP4 最值得投资小区</h2>
+      <p>综合评分：产业聚集 · 地铁通达 · 学区资源 · 去化周期 · 保值率 · 租金回报</p>
+    </div>
+
+    <div class="communities-grid" id="communitiesGrid">
+      <!-- 由 app.js 动态生成 -->
+    </div>
+  </main>
+
+  <!-- ========== Tab 5: 70万投资筛选 ========== -->
+    <main class="invest-area" id="tab-invest" style="display:none">
+      <div class="invest-header table-header">
+        <h2>💰 成都二手房投资筛选（租售比 > 5%）</h2>
+        <p>根据预算和目标租售比，筛选成都各区符合条件的投资小区 · 数据基于安居客/房天下/链家2026年最新公开数据</p>
+      </div>
+
+      <!-- 筛选控制面板 -->
+      <div class="invest-filter-panel">
+        <div class="filter-control-group">
+          <label class="filter-label">
+            目标总价
+            <span class="filter-label-hint">（±30% 范围）</span>
+          </label>
+          <div class="filter-slider-row">
+            <input type="range" id="invest-budget-input" class="filter-range" min="30" max="200" value="70" step="5" />
+            <div class="filter-value-display">
+              <span id="invest-budget-val" class="filter-val">70</span>
+              <span class="filter-unit">万</span>
+            </div>
+          </div>
+          <div class="filter-range-labels">
+            <span>30万</span><span>60万</span><span>90万</span><span>120万</span><span>150万</span><span>200万</span>
+          </div>
+        </div>
+
+        <div class="filter-control-group">
+          <label class="filter-label">
+            最低租售比
+            <span class="filter-label-hint">（年租金 ÷ 总价）</span>
+          </label>
+          <div class="filter-slider-row">
+            <input type="range" id="invest-yield-input" class="filter-range" min="2" max="8" value="5" step="0.1" />
+            <div class="filter-value-display">
+              <span id="invest-yield-val" class="filter-val">5</span>
+              <span class="filter-unit">%</span>
+            </div>
+          </div>
+          <div class="filter-range-labels">
+            <span>2%</span><span>3%</span><span>4%</span><span>5%</span><span>6%</span><span>8%</span>
+          </div>
+        </div>
+
+        <button id="invest-filter-btn" class="filter-submit-btn">
+          🔍 筛选小区
+        </button>
+      </div>
+
+      <!-- 统计摘要 -->
+      <div class="invest-filter-summary" id="invest-filter-summary">
+        <!-- 由 app.js 动态生成 -->
+      </div>
+
+      <!-- 筛选结果 -->
+      <div class="invest-filter-results" id="invest-filter-results">
+        <!-- 由 app.js 动态生成 -->
+      </div>
+    </main>
+
+  <!-- ========== Tab 4: 武汉 阳光100大湖第 ========== -->
+  <main class="wuhan-area" id="tab-wuhan-ygs100" style="display:none">
+    <div class="wuhan-header table-header">
+      <h2>🏠 武汉·阳光100大湖第 · 二手房成交跟踪</h2>
+      <p id="wuhan-subtitle">每日自动抓取最新挂牌与成交数据 · 数据更新：<span id="wuhan-updated">2026-06-19 08:00</span></p>
+    </div>
+
+    <!-- 核心行情卡片 -->
+    <div class="wuhan-snapshot" id="wuhan-snapshot">
+      <!-- 由 app.js 动态生成 -->
+    </div>
+
+    <!-- 12 个月成交柱状图 -->
+    <div class="wuhan-chart-section">
+      <h3 class="section-title">📊 过去 12 个月成交量与成交均价</h3>
+      <div class="wuhan-monthly-chart" id="wuhan-monthly-chart">
+        <!-- 由 app.js 动态生成 -->
+      </div>
+      <div class="wuhan-chart-summary" id="wuhan-chart-summary"></div>
+    </div>
+
+    <!-- 近期成交案例表 -->
+    <div class="wuhan-deals-section">
+      <h3 class="section-title">🏷 近期典型成交案例（按日期倒序）</h3>
+      <div class="wuhan-deals" id="wuhan-deals">
+        <!-- 由 app.js 动态生成 -->
+      </div>
+    </div>
+
+    <!-- 历史高点对比 -->
+    <div class="wuhan-peak-section">
+      <h3 class="section-title">📉 历史高点 vs 当前</h3>
+      <div class="wuhan-peak" id="wuhan-peak"></div>
+    </div>
+
+    <!-- 同区对比 -->
+    <div class="wuhan-neighborhood-section">
+      <h3 class="section-title">📍 藏龙岛/江夏区周边小区成交价对比</h3>
+      <div class="wuhan-neighborhood" id="wuhan-neighborhood">
+        <!-- 由 app.js 动态生成 -->
+      </div>
+    </div>
+
+    <!-- 专家解读 -->
+    <div class="wuhan-analysis-section">
+      <h3 class="section-title">💡 综合解读</h3>
+      <div class="wuhan-analysis" id="wuhan-analysis">
+        <!-- 由 app.js 动态生成 -->
+      </div>
+    </div>
+  </main>
+
+  <!-- ========== 详情卡（动态弹出） ========== -->
+  <div class="detail-modal" id="detailModal" style="display:none">
+    <div class="detail-card">
+      <button class="close-btn" id="closeDetail">×</button>
+      <div class="detail-inner" id="detailContent"></div>
+    </div>
+  </div>
+
+  <!-- ========== 页脚 ========== -->
+  <footer class="footer-info">
+    <p>数据来源：四川省统计局 · 成都市自然资源局 · 国家统计局四川调查总队 · 安居客 · 房天下 · 58同城 · 预测数据基于线性回归与指数平滑加权</p>
+    <p class="footer-line">每日自动更新 · 脚本: <code>scripts/fetch-data.js</code> · 运行时间: 每日 08:00 · 最后更新: <span id="lastUpdated">2026-06-19</span></p>
+  </footer>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

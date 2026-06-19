@@ -1,0 +1,6 @@
+node_modules/
+.DS_Store
+*.log
+data.backup.js
+*.backup.js
+data.bak.js
